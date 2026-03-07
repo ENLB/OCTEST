@@ -1,0 +1,4 @@
+supplier,risk_score,note
+Northline Steel,0.81,recent missed deliveries
+Prime Electrical,0.42,stable
+MediCore Pharma,0.67,quality deviation warning

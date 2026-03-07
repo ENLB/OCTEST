@@ -1,0 +1,118 @@
+app:
+  name: OpenClaw
+  version: 1.0
+agents:
+- id: ceo_agent
+  description: Plans and executes missions with governance-first controls.
+- id: ops_agent
+  description: Operations-focused mission agent for approvals, routing and execution
+    controls.
+- id: compliance_agent
+  description: Compliance and audit assistant for export, policy and governance checks.
+- id: growth_agent
+  description: Commercial and customer communications planning agent.
+llm_routing:
+  agents:
+    ceo_agent:
+      provider: openai
+      model: gpt-4o-mini
+    ops_agent:
+      provider: openai
+      model: gpt-4o-mini
+    compliance_agent:
+      provider: openai
+      model: gpt-4o-mini
+    growth_agent:
+      provider: openai
+      model: gpt-4o-mini
+missions:
+- id: sevcura_orders_stock
+  agent: ceo_agent
+  description: Pull WooCommerce orders and scan stock status.
+  schedule: 0 8 * * *
+  steps:
+  - skill: woo_get_orders
+    params:
+      limit: 5
+  - skill: stock_scan
+    params:
+      low_stock_threshold: 10
+- id: legal_contract_review
+  agent: ceo_agent
+  description: Extract legal issues from a sample contract text.
+  steps:
+  - skill: contract_issue_extractor
+    params:
+      path: data/example_contract.txt
+- id: procurement_scan
+  agent: ceo_agent
+  description: Scan procurement options from CSV.
+  steps:
+  - skill: procurement_options_scan
+    params:
+      path: data/procurement_options.csv
+- id: qs_estimate
+  agent: ceo_agent
+  description: Generate quantity surveying calculations.
+  steps:
+  - skill: calculations_qs
+    params:
+      path: data/qs_input.csv
+- id: executive_daily_summary
+  agent: ceo_agent
+  description: Generate daily executive summary for operations review.
+  steps:
+  - skill: daily_exec_summary
+    params:
+      context: Operations, legal, procurement and delivery
+- id: supplier_risk_watch
+  agent: ceo_agent
+  description: Scan supplier risk signals and propose mitigation actions.
+  steps:
+  - skill: supplier_risk_scan
+    params:
+      path: data/supplier_risk.csv
+      risk_threshold: 0.6
+- id: incident_response_briefing
+  agent: ceo_agent
+  description: Build an incident response brief for leadership review.
+  steps:
+  - skill: incident_response_brief
+    params:
+      incident: Critical supplier outage affecting delivery commitments
+      severity: high
+- id: chairman_instruction_readiness
+  agent: compliance_agent
+  description: Generate chairman command pack for WhatsApp/Telegram approval decisions.
+  steps:
+  - skill: chairman_instruction_pack
+    params:
+      request_id: sample-request-id
+      objective: mobile-first governance control
+- id: mac_energy_optimization
+  agent: ops_agent
+  description: Generate low-power operational guidance for macOS deployments.
+  steps:
+  - skill: energy_optimizer_mac
+    params:
+      current_load: full feature deployment
+- id: noob_full_deploy_playbook
+  agent: ops_agent
+  description: Create a noob-oriented deployment and rollback playbook.
+  steps:
+  - skill: noob_deploy_assistant
+    params:
+      target: fully loaded deployment
+- id: governed_customer_ping
+  agent: growth_agent
+  description: Draft then approval-gate a customer WhatsApp update.
+  steps:
+  - skill: daily_exec_summary
+    params:
+      context: customer delivery update and mitigation actions
+  - skill: chairman_instruction_pack
+    action_type: send_whatsapp
+    chairman_approved: false
+    params:
+      request_id: requires-runtime-request-id
+      objective: governed outbound communications

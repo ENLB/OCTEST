@@ -1,0 +1,4 @@
+users:
+  - username: chairman
+    password: chairman123
+    role: chairman

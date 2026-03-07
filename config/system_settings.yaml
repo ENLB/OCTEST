@@ -1,0 +1,10 @@
+app_name: OpenClaw
+mode_default: production
+logging:
+  level: INFO
+openai_api_key: ""
+anthropic_api_key: ""
+require_chairman_phrase_for_execution: true
+logging:
+  level: INFO
+retention_days: 30

@@ -1,0 +1,17 @@
+default_provider: openai
+default_model: gpt-4o-mini
+fallback_provider: anthropic
+fallback_model: claude-3-5-sonnet-latest
+request_timeout_s: 30
+retries: 2
+providers:
+  openai:
+    enabled: true
+  anthropic:
+    enabled: true
+  gemini:
+    enabled: true
+agents:
+  ceo_agent:
+    provider: openai
+    model: gpt-4o-mini

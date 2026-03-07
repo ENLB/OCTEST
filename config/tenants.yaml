@@ -1,0 +1,10 @@
+tenants:
+  - id: default
+    name: Default Tenant
+    status: active
+  - id: sevcura
+    name: Sevcura Group
+    status: active
+  - id: legal_ops
+    name: Legal Operations
+    status: active

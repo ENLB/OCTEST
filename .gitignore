@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+logs/*.log
+config/mode_state.json
+logs/*.jsonl
+config/sessions.json
+config/approval_queue.json
+mission_control/dist/

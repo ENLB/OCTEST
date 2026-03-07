@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenClaw Mission Control</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; }
+      button { margin: 4px; }
+      #missions button { display: block; margin-bottom: 8px; }
+      pre { background: #f6f6f6; padding: 12px; border: 1px solid #ddd; max-height: 300px; overflow: auto; }
+      body { font-family: Arial, sans-serif; margin: 20px; background: #121212; color: #eee; }
+      .row { display: flex; gap: 24px; }
+      .panel { background: #1b1b1b; border: 1px solid #333; padding: 12px; border-radius: 8px; flex: 1; }
+      button { margin: 4px; padding: 8px 10px; }
+      input, select, textarea { margin: 4px; padding: 8px; width: calc(100% - 20px); background: #0f0f0f; color: #eee; border: 1px solid #444; }
+      #missions button { display: block; width: 100%; margin-bottom: 8px; text-align: left; }
+      pre { background: #0d0d0d; padding: 12px; border: 1px solid #333; max-height: 300px; overflow: auto; }
+      .small { font-size: 12px; color: #aaa; }
+    </style>
+  </head>
+  <body>
+    <h1>OpenClaw Mission Control</h1>
+    <p>Current mode: <strong id="mode">loading...</strong></p>
+    <div>
+    <div class="panel">
+      <h3>Authentication</h3>
+      <input id="username" placeholder="username" value="operator" />
+      <input id="password" placeholder="password" type="password" value="operator123" />
+      <button id="loginBtn">Login</button>
+      <p>Session: <strong id="sessionInfo">not logged in</strong></p>
+    </div>
+
+    <div class="panel">
+      <p>Current mode: <strong id="mode">loading...</strong></p>
+      <button id="toProd">Switch to Production</button>
+      <button id="toDev">Switch to Developer</button>
+      <input id="phrase" placeholder="Chairman phrase (for Developer)" />
+      <button id="tickScheduler">Run Scheduler Tick</button>
+    </div>
+    <h2>Missions</h2>
+    <div id="missions"></div>
+    <h2>Last run output</h2>
+    <pre id="output">No mission run yet.</pre>
+      <button id="llmHealthcheck">LLM Healthcheck</button>
+      <button id="runPreflight">Production Preflight</button>
+      <button id="dashboardSummary">Dashboard Summary</button>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h2>Missions</h2>
+        <div id="missions"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Approval Queue</h2>
+        <button id="refreshApprovals">Refresh approvals</button>
+        <div id="approvals"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="panel">
+        <h2>Governed Messaging</h2>
+        <select id="channel">
+          <option value="whatsapp">WhatsApp</option>
+          <option value="telegram">Telegram</option>
+        </select>
+        <input id="recipient" placeholder="recipient / chat id" />
+        <textarea id="messageText" rows="3" placeholder="message"></textarea>
+        <button id="draftMessage">Draft message</button>
+        <button id="sendMessage">Send (approval-gated)</button>
+        <p class="small">If not chairman-approved, send creates a pending approval request.</p>
+      </div>
+      <div class="panel">
+        <h2>Last output</h2>
+        <pre id="output">No actions yet.</pre>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

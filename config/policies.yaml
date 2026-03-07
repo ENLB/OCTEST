@@ -1,0 +1,18 @@
+rules:
+  - id: block_prod_config_changes
+    action_type: change_config
+    mode: production
+    effect: block
+    reason: Config changes are blocked in production by policy.
+
+  - id: require_approval_outbound_messages
+    action_type: send_whatsapp
+    mode: production
+    effect: require_approval
+    reason: Outbound WhatsApp requires chairman approval in production.
+
+  - id: require_approval_outbound_telegram
+    action_type: send_telegram
+    mode: production
+    effect: require_approval
+    reason: Outbound Telegram requires chairman approval in production.
